@@ -1,6 +1,10 @@
-# FullHalfCapsNumL
+<p align="center"><img src="images/icon.png" width="96" alt="FullHalfCapsNumL icon"></p>
+
+<h1 align="center">FullHalfCapsNumL</h1>
 
 A tiny Windows tray app that shows three indicators in the notification area:
+
+<p align="center"><img src="images/tray-icons.png" alt="Tray icons on light and dark taskbars"></p>
 
 | Icon | Meaning |
 |---|---|
@@ -27,6 +31,14 @@ The exe is not code-signed, so Windows SmartScreen may warn the first time you r
 3. Windows 11 hides new tray icons in the **^** overflow by default. To keep them on the taskbar, open **Settings → Personalization → Taskbar → Other system tray icons** and turn on **FullHalfCapsNumL** (it may be listed three times, one for each icon).
 
 On the first run, the app turns on **Start with Windows** for you.
+
+## Update
+
+1. Right-click any of the icons → **Exit**.
+2. Download the new `FullHalfCapsNumL.exe` from [Releases](https://github.com/hsuehyt/FullHalfCapsNumL/releases).
+3. Replace the old exe **in the same folder**, then run it.
+
+Keeping the same folder keeps **Start with Windows** and your taskbar icon settings. No uninstall is needed.
 
 ## Menu
 
@@ -100,6 +112,14 @@ GitHub Actions builds the exe on every push. Publishing a release on GitHub (or 
 3. Windows 11 預設會把新的圖示收進 **^** 裡。要讓它固定顯示在工作列：**設定 → 個人化 → 工作列 → 其他系統匣圖示**，把 **FullHalfCapsNumL** 打開（可能會出現三個，每個圖示各一個）。
 
 第一次執行時，程式會自動開啟「開機時自動啟動」。
+
+### 更新
+
+1. 在任一圖示上按右鍵 → **結束**。
+2. 到 [Releases](https://github.com/hsuehyt/FullHalfCapsNumL/releases) 下載新的 `FullHalfCapsNumL.exe`。
+3. 放到**同一個資料夾**取代舊檔，再執行。
+
+放在同一個資料夾，「開機時自動啟動」和工作列圖示的設定都會保留，不需要先移除舊版。
 
 ### 右鍵選單
 
