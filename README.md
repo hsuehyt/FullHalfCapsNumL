@@ -22,7 +22,38 @@ Written in plain C++ with the Win32 API. No dependencies, no installer, one smal
 
 Get `FullHalfCapsNumL.exe` from the [Releases](https://github.com/hsuehyt/FullHalfCapsNumL/releases) page.
 
-The exe is not code-signed, so Windows SmartScreen may warn the first time you run it. Click **More info → Run anyway**.
+The exe is not code-signed and is new, so your browser, Windows and your antivirus may warn about it. See [Download warnings and antivirus](#download-warnings-and-antivirus) below.
+
+## Download warnings and antivirus
+
+These warnings appear because the exe has **no paid code-signing certificate** and **few people have downloaded it yet**, not because anything harmful was found.
+
+**Browser (Microsoft Edge)**: "Make sure you trust FullHalfCapsNumL.exe before you open it"
+
+1. Click the **∨** next to **Delete** → **Keep**.
+2. If asked again, click **Show more** → **Keep anyway**.
+
+**Windows SmartScreen** when you run it: "Windows protected your PC"
+
+- Click **More info** → **Run anyway**.
+
+**Antivirus** (for example Norton reporting `IDP.Generic`)
+
+`IDP.Generic` and similar names are generic behavior-based detections, not a specific virus. This app checks the active window's input method and the Caps Lock / Num Lock state several times a second, and adds itself to startup on the first run. Together, that can look like a keylogger to a behavior scanner, even though the app records nothing and makes no network connections.
+
+1. Open the antivirus quarantine (Norton: **Security → History → Quarantine**), select `FullHalfCapsNumL.exe` and choose **Restore & exclude this file**.
+2. Optional: report it as a false positive to your antivirus vendor so it stops flagging it for everyone.
+3. After each update, the new exe may need to be excluded again.
+
+**Check that your download is genuine**
+
+Every exe on the Releases page is built by GitHub Actions directly from the source code in this repo. Compare the file's hash with the `sha256` shown next to the download on the release page:
+
+```powershell
+Get-FileHash "$env:USERPROFILE\Downloads\FullHalfCapsNumL.exe"
+```
+
+If you'd rather not trust any prebuilt exe, you can [build it yourself](#build).
 
 ## Setup
 
@@ -103,7 +134,38 @@ GitHub Actions builds the exe on every push. Publishing a release on GitHub (or 
 
 到 [Releases](https://github.com/hsuehyt/FullHalfCapsNumL/releases) 下載 `FullHalfCapsNumL.exe`。
 
-這個 exe 沒有數位簽章，第一次執行時 Windows SmartScreen 可能會跳出警告，點 **其他資訊 → 仍要執行** 即可。
+這個 exe 沒有數位簽章，又是新檔案，所以瀏覽器、Windows 和防毒軟體可能會跳出警告，處理方式見下方「下載警告與防毒軟體」。
+
+### 下載警告與防毒軟體
+
+會出現這些警告，是因為這個 exe **沒有付費的程式碼簽章憑證**，而且**下載的人還不多**，並不是真的發現了什麼有害的東西。
+
+**瀏覽器（Microsoft Edge）**：「開啟之前，請確定您信任 FullHalfCapsNumL.exe」
+
+1. 點 **刪除** 旁邊的 **∨** → **保留**。
+2. 如果又再問一次，點 **顯示更多** → **仍要保留**。
+
+**執行時的 Windows SmartScreen**：「Windows 已保護您的電腦」
+
+- 點 **其他資訊** → **仍要執行**。
+
+**防毒軟體**（例如 Norton 回報 `IDP.Generic`）
+
+`IDP.Generic` 這類名稱是依「行為」判斷的通用偵測，不是某一種特定病毒。這個程式每秒會查詢好幾次目前視窗的輸入法狀態和 Caps Lock / Num Lock，第一次執行時也會把自己加入開機啟動。這些行為合在一起，在行為偵測看來很像鍵盤側錄程式，但它其實不記錄任何東西，也不會連上網路。
+
+1. 打開防毒軟體的隔離區（Norton：**安全性 → 歷程記錄 → 隔離項目**），選擇 `FullHalfCapsNumL.exe`，按 **還原並排除此檔案**。
+2. （可選）向防毒軟體廠商回報誤判，讓它之後不再對所有人誤判。
+3. 每次更新後，新的 exe 可能需要再排除一次。
+
+**確認下載的檔案是正版**
+
+Releases 頁面上的每個 exe，都是 GitHub Actions 直接用這個 repo 裡的原始碼編譯出來的。可以把檔案的雜湊值和 release 頁面上下載連結旁的 `sha256` 比對：
+
+```powershell
+Get-FileHash "$env:USERPROFILE\Downloads\FullHalfCapsNumL.exe"
+```
+
+如果不想用任何預先編譯好的 exe，也可以[自己編譯](#build)。
 
 ### 設定
 
