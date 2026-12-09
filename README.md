@@ -120,10 +120,6 @@ GitHub Actions builds the exe on every push. Publishing a release on GitHub (or 
 2. 刪除 exe。
 3. （可選）刪除登錄機碼 `HKCU\Software\FullHalfCapsNumL`，裡面只有一個首次執行的標記。
 
-### 取代 TrayStatus
-
-如果你原本用 TrayStatus 顯示 Caps Lock / Num Lock，可以在 TrayStatus 的設定裡關掉這兩個指示，或直接移除 TrayStatus，避免重複顯示。
-
 ---
 
 ## License
