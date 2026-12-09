@@ -71,7 +71,7 @@ cmake --build build --config Release
 ./build-mingw.sh
 ```
 
-GitHub Actions builds the exe on every push. Pushing a tag like `v1.0.0` publishes it to Releases.
+GitHub Actions builds the exe on every push. Publishing a release on GitHub (or pushing a tag like `v1.0.0`) attaches the exe to that release.
 
 ---
 
