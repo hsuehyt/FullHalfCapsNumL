@@ -42,7 +42,7 @@
 // ---------------------------------------------------------------------------
 
 static const wchar_t* kAppName      = L"FullHalfCapsNumL";
-static const wchar_t* kVersion      = L"1.0.0";
+static const wchar_t* kVersion      = L"1.1.0";
 static const wchar_t* kRepoUrl      = L"https://github.com/hsuehyt/FullHalfCapsNumL";
 static const wchar_t* kWindowClass  = L"FullHalfCapsNumL_HiddenWindow";
 static const wchar_t* kMutexName    = L"Local\\FullHalfCapsNumL_SingleInstance";
@@ -164,9 +164,14 @@ static int IconSize() {
     return s > 0 ? s : 16;
 }
 
-// Draws `text` inside a rounded frame and returns a 32-bit alpha icon.
+// Icon styles.
+//   STYLE_PLAIN : the character alone, as large as the icon allows.
+//   STYLE_FILLED: a solid rounded square with the character cut out of it.
+enum IconStyle { STYLE_PLAIN, STYLE_FILLED };
+
+// Draws `text` and returns a 32-bit alpha icon in the taskbar's text color.
 // `dim` draws the whole icon at reduced opacity (used for "off" states).
-static HICON MakeIcon(const wchar_t* text, bool cjk, bool dim) {
+static HICON MakeIcon(const wchar_t* text, bool cjk, bool dim, IconStyle style) {
     const int size = IconSize();
     const double scale = size / 16.0;
 
@@ -190,29 +195,35 @@ static HICON MakeIcon(const wchar_t* text, bool cjk, bool dim) {
     }
     HGDIOBJ oldBmp = SelectObject(dc, color);
 
-    // Render white-on-black; the brightness becomes the alpha channel.
+    // Render in grayscale; the brightness becomes the alpha channel.
     RECT rc = {0, 0, size, size};
     FillRect(dc, &rc, (HBRUSH)GetStockObject(BLACK_BRUSH));
 
-    int penWidth = scale >= 1.75 ? 2 : 1;
-    HPEN pen = CreatePen(PS_SOLID, penWidth, RGB(255, 255, 255));
-    HGDIOBJ oldPen = SelectObject(dc, pen);
-    HGDIOBJ oldBrush = SelectObject(dc, GetStockObject(NULL_BRUSH));
-    int radius = (int)(4 * scale + 0.5);
-    int inset = penWidth / 2;
-    RoundRect(dc, inset, inset, size - inset, size - inset, radius, radius);
-    SelectObject(dc, oldBrush);
-    SelectObject(dc, oldPen);
-    DeleteObject(pen);
+    COLORREF textColor = RGB(255, 255, 255);
+    double fontScale;
+    if (style == STYLE_FILLED) {
+        // White rounded square; the text is drawn in black, which cuts it out.
+        HGDIOBJ oldPen = SelectObject(dc, GetStockObject(NULL_PEN));
+        HGDIOBJ oldBrush = SelectObject(dc, GetStockObject(WHITE_BRUSH));
+        int radius = (int)(6 * scale + 0.5);
+        // With NULL_PEN, RoundRect leaves out the right and bottom edge, so add 1.
+        RoundRect(dc, 0, 0, size + 1, size + 1, radius, radius);
+        SelectObject(dc, oldBrush);
+        SelectObject(dc, oldPen);
+        textColor = RGB(0, 0, 0);
+        fontScale = cjk ? 0.80 : 0.88;
+    } else {
+        fontScale = 1.0;
+    }
 
-    int fontPx = cjk ? (int)(size * 0.72 + 0.5) : (int)(size * 0.80 + 0.5);
+    int fontPx = (int)(size * fontScale + 0.5);
     HFONT font = CreateFontW(-fontPx, 0, 0, 0, FW_BOLD, FALSE, FALSE, FALSE, DEFAULT_CHARSET,
                              OUT_TT_PRECIS, CLIP_DEFAULT_PRECIS, ANTIALIASED_QUALITY,
                              DEFAULT_PITCH | FF_DONTCARE,
                              cjk ? L"Microsoft JhengHei UI" : L"Segoe UI");
     HGDIOBJ oldFont = SelectObject(dc, font);
     SetBkMode(dc, TRANSPARENT);
-    SetTextColor(dc, RGB(255, 255, 255));
+    SetTextColor(dc, textColor);
     RECT textRc = rc;
     if (!cjk) OffsetRect(&textRc, 0, -(int)(1 * scale));  // Segoe UI sits a little low
     DrawTextW(dc, text, -1, &textRc, DT_CENTER | DT_VCENTER | DT_SINGLELINE | DT_NOPREFIX);
@@ -323,15 +334,15 @@ static void RebuildIcon(UINT id) {
         case ID_WIDTH:
             slot = &g_iconWidth;
             icon = MakeIcon(g_width == WIDTH_FULL ? L"全" : L"半", true,
-                            g_width != WIDTH_FULL && g_width != WIDTH_HALF);
+                            g_width != WIDTH_FULL && g_width != WIDTH_HALF, STYLE_PLAIN);
             break;
         case ID_CAPS:
             slot = &g_iconCaps;
-            icon = MakeIcon(g_caps == 1 ? L"A" : L"a", false, false);
+            icon = MakeIcon(g_caps == 1 ? L"A" : L"a", false, false, STYLE_FILLED);
             break;
         case ID_NUM:
             slot = &g_iconNum;
-            icon = MakeIcon(L"1", false, g_num != 1);
+            icon = MakeIcon(L"1", false, g_num != 1, STYLE_FILLED);
             break;
     }
     if (!slot) return;
